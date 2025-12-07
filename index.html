@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme Chimie - Cours et Exercices</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation principale -->
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <i class="fas fa-flask"></i>
+                <span>ChimieMaster</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#presentation" class="nav-link active"><i class="fas fa-info-circle"></i> Présentation</a></li>
+                <li><a href="#cours" class="nav-link"><i class="fas fa-book"></i> Cours PDF</a></li>
+                <li><a href="#exercices" class="nav-link"><i class="fas fa-pen"></i> Exercices PDF</a></li>
+                <li><a href="#controles" class="nav-link"><i class="fas fa-file-alt"></i> Contrôles PDF</a></li>
+            </ul>
+            <div class="settings-menu">
+                <button id="settingsBtn" class="settings-btn">
+                    <i class="fas fa-cog"></i> Réglages
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Section Présentation -->
+        <section id="presentation" class="content-section active-section">
+            <h1><i class="fas fa-atom"></i> Présentation de la Chimie</h1>
+            <div class="chemistry-intro">
+                <div class="intro-text">
+                    <p>La chimie est la science qui étudie la composition, la structure, les propriétés et les transformations de la matière. Cette plateforme vous permet d'accéder à des ressources pédagogiques complètes pour l'apprentissage de la chimie.</p>
+                    <p>Explorez nos différents modules pour accéder aux cours, exercices et contrôles disponibles au format PDF.</p>
+                    <div class="chemistry-facts">
+                        <h3>Domaines de la chimie :</h3>
+                        <ul>
+                            <li><strong>Chimie organique</strong> : Étude des composés carbonés</li>
+                            <li><strong>Chimie inorganique</strong> : Étude des composés minéraux</li>
+                            <li><strong>Chimie analytique</strong> : Analyse des substances chimiques</li>
+                            <li><strong>Chimie physique</strong> : Étude des principes physiques des systèmes chimiques</li>
+                            <li><strong>Biochimie</strong> : Chimie des processus biologiques</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="intro-image">
+                    <div class="molecule-diagram">
+                        <div class="atom-center"></div>
+                        <div class="electron-orbit orbit-1">
+                            <div class="electron"></div>
+                        </div>
+                        <div class="electron-orbit orbit-2">
+                            <div class="electron"></div>
+                            <div class="electron"></div>
+                        </div>
+                    </div>
+                    <p class="diagram-label">Représentation simplifiée d'un atome</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Cours PDF -->
+        <section id="cours" class="content-section">
+            <h1><i class="fas fa-book-open"></i> Gestion des Cours PDF</h1>
+            <div class="pdf-manager">
+                <div class="upload-section">
+                    <h2>Importer un nouveau cours</h2>
+                    <div class="upload-area" id="coursUploadArea">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Glissez-déposez votre fichier PDF ici ou cliquez pour parcourir</p>
+                        <input type="file" id="coursFileInput" accept=".pdf" class="file-input">
+                        <button class="upload-btn" id="coursUploadBtn">Parcourir les fichiers</button>
+                    </div>
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="coursTitle">Titre du cours :</label>
+                            <input type="text" id="coursTitle" placeholder="Ex: Introduction à la chimie organique">
+                        </div>
+                        <div class="form-group">
+                            <label for="coursCategory">Catégorie :</label>
+                            <select id="coursCategory">
+                                <option value="organique">Chimie Organique</option>
+                                <option value="inorganique">Chimie Inorganique</option>
+                                <option value="analytique">Chimie Analytique</option>
+                                <option value="physique">Chimie Physique</option>
+                                <option value="generale">Chimie Générale</option>
+                            </select>
+                        </div>
+                        <button class="save-btn" id="saveCoursBtn">Enregistrer le cours</button>
+                    </div>
+                </div>
+                <div class="files-section">
+                    <h2>Cours enregistrés</h2>
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="coursSearch" placeholder="Rechercher un cours...">
+                        </div>
+                        <div class="sort-options">
+                            <label for="coursSort">Trier par :</label>
+                            <select id="coursSort">
+                                <option value="date">Date d'ajout</option>
+                                <option value="name">Nom (A-Z)</option>
+                                <option value="category">Catégorie</option>
+                                <option value="size">Taille</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="files-list" id="coursList">
+                        <!-- Liste des cours générée dynamiquement -->
+                        <div class="empty-state">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Aucun cours importé pour le moment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Exercices PDF -->
+        <section id="exercices" class="content-section">
+            <h1><i class="fas fa-pencil-alt"></i> Gestion des Exercices PDF</h1>
+            <div class="pdf-manager">
+                <div class="upload-section">
+                    <h2>Importer de nouveaux exercices</h2>
+                    <div class="upload-area" id="exercicesUploadArea">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Glissez-déposez votre fichier PDF ici ou cliquez pour parcourir</p>
+                        <input type="file" id="exercicesFileInput" accept=".pdf" class="file-input">
+                        <button class="upload-btn" id="exercicesUploadBtn">Parcourir les fichiers</button>
+                    </div>
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="exercicesTitle">Titre des exercices :</label>
+                            <input type="text" id="exercicesTitle" placeholder="Ex: Exercices de stoechiométrie">
+                        </div>
+                        <div class="form-group">
+                            <label for="exercicesDifficulty">Niveau de difficulté :</label>
+                            <select id="exercicesDifficulty">
+                                <option value="facile">Facile</option>
+                                <option value="moyen">Moyen</option>
+                                <option value="difficile">Difficile</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        <button class="save-btn" id="saveExercicesBtn">Enregistrer les exercices</button>
+                    </div>
+                </div>
+                <div class="files-section">
+                    <h2>Exercices enregistrés</h2>
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="exercicesSearch" placeholder="Rechercher des exercices...">
+                        </div>
+                        <div class="sort-options">
+                            <label for="exercicesSort">Trier par :</label>
+                            <select id="exercicesSort">
+                                <option value="date">Date d'ajout</option>
+                                <option value="name">Nom (A-Z)</option>
+                                <option value="difficulty">Difficulté</option>
+                                <option value="size">Taille</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="files-list" id="exercicesList">
+                        <!-- Liste des exercices générée dynamiquement -->
+                        <div class="empty-state">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Aucun exercice importé pour le moment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contrôles PDF -->
+        <section id="controles" class="content-section">
+            <h1><i class="fas fa-clipboard-check"></i> Gestion des Contrôles PDF</h1>
+            <div class="pdf-manager">
+                <div class="upload-section">
+                    <h2>Importer un nouveau contrôle</h2>
+                    <div class="upload-area" id="controlesUploadArea">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Glissez-déposez votre fichier PDF ici ou cliquez pour parcourir</p>
+                        <input type="file" id="controlesFileInput" accept=".pdf" class="file-input">
+                        <button class="upload-btn" id="controlesUploadBtn">Parcourir les fichiers</button>
+                    </div>
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="controlesTitle">Titre du contrôle :</label>
+                            <input type="text" id="controlesTitle" placeholder="Ex: Contrôle de chimie générale - Mars 2023">
+                        </div>
+                        <div class="form-group">
+                            <label for="controlesType">Type de contrôle :</label>
+                            <select id="controlesType">
+                                <option value="devoir">Devoir surveillé</option>
+                                <option value="examen">Examen</option>
+                                <option value="interrogation">Interrogation</option>
+                                <option value="bac">Épreuve type Bac</option>
+                            </select>
+                        </div>
+                        <button class="save-btn" id="saveControlesBtn">Enregistrer le contrôle</button>
+                    </div>
+                </div>
+                <div class="files-section">
+                    <h2>Contrôles enregistrés</h2>
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="controlesSearch" placeholder="Rechercher un contrôle...">
+                        </div>
+                        <div class="sort-options">
+                            <label for="controlesSort">Trier par :</label>
+                            <select id="controlesSort">
+                                <option value="date">Date d'ajout</option>
+                                <option value="name">Nom (A-Z)</option>
+                                <option value="type">Type</option>
+                                <option value="size">Taille</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="files-list" id="controlesList">
+                        <!-- Liste des contrôles générée dynamiquement -->
+                        <div class="empty-state">
+                            <i class="fas fa-file-pdf"></i>
+                            <p>Aucun contrôle importé pour le moment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Panneau de réglages -->
+    <div id="settingsPanel" class="settings-panel">
+        <div class="settings-header">
+            <h2><i class="fas fa-cog"></i> Réglages de la page</h2>
+            <button id="closeSettingsBtn" class="close-btn">&times;</button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-group">
+                <h3>Apparence</h3>
+                <div class="setting-option">
+                    <label for="themeSelect">Thème de couleur :</label>
+                    <select id="themeSelect">
+                        <option value="light">Clair</option>
+                        <option value="dark">Sombre</option>
+                        <option value="blue">Bleu</option>
+                        <option value="green">Vert</option>
+                    </select>
+                </div>
+                <div class="setting-option">
+                    <label for="fontSize">Taille de police :</label>
+                    <select id="fontSize">
+                        <option value="small">Petite</option>
+                        <option value="medium" selected>Moyenne</option>
+                        <option value="large">Grande</option>
+                        <option value="x-large">Très grande</option>
+                    </select>
+                </div>
+                <div class="setting-option">
+                    <label>
+                        <input type="checkbox" id="compactView">
+                        <span>Vue compacte des listes</span>
+                    </label>
+                </div>
+            </div>
+            <div class="setting-group">
+                <h3>Gestion des fichiers</h3>
+                <div class="setting-option">
+                    <label>
+                        <input type="checkbox" id="autoSave">
+                        <span>Sauvegarde automatique des métadonnées</span>
+                    </label>
+                </div>
+                <div class="setting-option">
+                    <label for="defaultSort">Tri par défaut :</label>
+                    <select id="defaultSort">
+                        <option value="date">Date d'ajout</option>
+                        <option value="name">Nom (A-Z)</option>
+                        <option value="category">Catégorie</option>
+                    </select>
+                </div>
+                <div class="setting-option">
+                    <label for="itemsPerPage">Éléments par page :</label>
+                    <select id="itemsPerPage">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+            <div class="setting-group">
+                <h3>Actions</h3>
+                <div class="setting-actions">
+                    <button id="resetSettingsBtn" class="action-btn">Réinitialiser les réglages</button>
+                    <button id="exportDataBtn" class="action-btn">Exporter les données</button>
+                    <button id="clearAllBtn" class="action-btn danger">Supprimer tous les fichiers</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour le panneau de réglages -->
+    <div id="overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
